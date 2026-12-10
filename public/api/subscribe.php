@@ -44,7 +44,7 @@ if ($phone !== '') {
 $payload['custom_fields'] = [
     'KawSw' => $store,
     'KawSy' => $smsOptIn,
-    'KawSH' => 'Discountdown to Christmas 2026',
+    'KawSH' => 'CAMPAIGN_NAME',
 ];
 
 $ch = curl_init('https://cloudapi.mailercloud.com/v1/contacts/upsert');

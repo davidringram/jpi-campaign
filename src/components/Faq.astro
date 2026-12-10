@@ -1,54 +1,57 @@
 ---
 const faqs = [
   {
-    q: "Why do discounts go DOWN instead of UP as Christmas gets closer?",
-    a: "Most stores mark prices up in November so they can run fake sales in December. We reward early shoppers with our steepest markdowns right out of the gate on Dec 1st(45% off jewelry, 35% off general merchandise) so you get first pick of the best inventory without the last-minute stress.",
+    q: "Are promotional discounts available online or in-store only?",
+    a: "All promotional event discounts are valid in-store only at our five Southern California and Western Arizona locations. Because nearly every piece of jewelry, electronics, and gear in our cases is one-of-a-kind, inventory moves quickly on a first-come, first-served basis.",
   },
   {
-    q: "What is the difference between Jewelry and General Merchandise?",
-    a: "Jewelry includes fine gold, diamond rings, and gemstone pieces. General Merchandise covers almost everything else in the showroom.",
+    q: "Can I put an event item on layaway to lock in the sale price?",
+    a: "Yes. If you find a piece you love during the promotional window, ask an associate about putting 10% down on layaway to lock in the active event price before it sells.",
   },
   {
-    q: "What kind of items are General Merchandise?",
-    a: "Computers, cell phones, gaming consoles, laptops, iPads, TVs, guitars, cameras, amps, pro power tools, bicycles, golf clubs, sporting goods, and collectibles. Inventory rotates often to stop by frequently.",
+    q: "How do you verify the authenticity of gold, diamonds, and electronics?",
+    a: "Every piece of fine jewelry and luxury watch is tested in-house for gold karat purity and diamond authenticity before hitting our display cases. Electronics, power tools, and musical instruments are bench-tested by our staff prior to sale.",
   },
   {
-    q: "Are electronics and tools tested before you sell them?",
-    a: "Yes. Every electronic device, console, and power tool goes through a multi-point bench inspection by our staff before it is priced and placed on the sales floor. You are also welcome to test items at our counter before you buy.",
+    q: "Which items are excluded from promotional discounts?",
+    a: "Promotional discounts apply to tagged retail prices on eligible pre-owned in-store inventory and exclude new sporting goods, gold and silver bullion, silver jewelry, consignment items, and prior layaways. Offers cannot be combined with other coupons or discounts.",
   },
   {
-    q: "Can I use layaway to lock in Week 1's bigger discount?",
-    a: "Absolutely. Put just 10% down on any eligible item during Week 1 and we will lock in that week's 45% or 35% discount for you. You can make flexible payments but the item must be picked up by Christmas.",
-  },
-  {
-    q: "Are any items excluded from the Discountdown sale?",
-    a: "Yes. brand new items that are regulated by the state, loose gold/silver bullion coins, silver jewelry, and consignment items. Ask any store associate if you have a question about a specific tag.",
+    q: "Which Jum-Pawn-It locations are participating?",
+    a: "All five Jum-Pawn-It locations are participating: Riverside, Whittier, and West Covina in Southern California, plus Lake Havasu City and Bullhead City in Western Arizona.",
   },
 ];
 ---
 
-<section id="faq" class="border-t border-stone-200 bg-white py-16 sm:py-24">
+<section id="faq" class="border-y border-jpi-accent-dark/30 bg-jpi-surface py-16 sm:py-24">
   <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
     <div class="text-center">
-      <span class="text-xs font-black tracking-widest text-jpi-red uppercase">Got Questions?</span>
+      <span class="text-xs font-black tracking-widest text-jpi-secondary uppercase">Got Questions?</span>
       <h2 class="font-display mt-2 text-3xl font-black tracking-tight text-jpi-dark sm:text-4xl">
         Frequently Asked Questions
       </h2>
+      <p class="mt-3 text-sm text-stone-600 sm:text-base">
+        Everything you need to know before visiting your local Jum-Pawn-It.
+      </p>
     </div>
 
     <div x-data="{ active: 0 }" class="mt-10 space-y-3">
       {faqs.map((item, idx) => (
-        <div class="overflow-hidden rounded-xl border border-stone-200 bg-jpi-cream">
+        <div
+          :class={`active === ${idx} ? 'border-jpi-accent-dark shadow-sm' : 'border-stone-200'`}
+          class="overflow-hidden rounded-xl border bg-white transition"
+        >
           <h3>
             <button
               type="button"
               @click={`active === ${idx} ? active = null : active = ${idx}`}
               :aria-expanded={`active === ${idx}`}
-              class="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-base font-extrabold text-jpi-dark transition hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-jpi-forest sm:text-lg"
+              class="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-base font-extrabold text-jpi-dark transition hover:bg-jpi-surface/80 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-jpi-primary-dark sm:text-lg"
             >
               <span>{item.q}</span>
               <span
-                class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-jpi-forest text-white"
+                :class={`active === ${idx} ? 'bg-jpi-primary text-white' : 'bg-jpi-primary-dark text-white'`}
+                class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition"
                 aria-hidden="true"
               >
                 <svg
@@ -81,7 +84,7 @@ const faqs = [
           <div
             x-show={`active === ${idx}`}
             x-transition
-            class="border-t border-stone-200 bg-white px-6 py-4 text-sm leading-relaxed text-stone-700 sm:text-base"
+            class="border-t border-stone-200 bg-jpi-surface/50 px-6 py-4 text-sm leading-relaxed text-stone-700 sm:text-base"
           >
             {item.a}
           </div>

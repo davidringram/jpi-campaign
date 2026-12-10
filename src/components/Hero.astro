@@ -1,35 +1,38 @@
 ---
 import { Image } from 'astro:assets';
-import heroImage from '../assets/xmas-hero-26.jpg';
+import heroImage from '../assets/campaign-hero.jpg';
 ---
 
-<section class="relative overflow-hidden bg-jpi-forest text-white">
-  <!-- Subtle Festive Diagonal Accent -->
-  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,#b91c1c_0%,transparent_45%)] opacity-45" aria-hidden="true"></div>
+<section class="relative overflow-hidden bg-jpi-primary-dark text-white">
+  <!-- Subtle Campaign Radial Accent (driven by --color-jpi-secondary) -->
+  <div
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,var(--color-jpi-secondary)_0%,transparent_45%)] opacity-45"
+    aria-hidden="true"
+  ></div>
 
   <div class="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-20">
     <!-- Left Column Copy -->
     <div class="lg:col-span-7">
-      <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-gold-deep bg-jpi-dark/70 px-4 py-1.5 text-xs font-extrabold tracking-wider uppercase">
-        <span class="h-2 w-2 rounded-full bg-jpi-green"></span>
-        <span class="bg-gradient-to-r from-gold-deep via-gold-light to-gold-deep bg-clip-text text-transparent">
-          Dec 1 – Dec 24 • SoCal & Western AZ
+      <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-jpi-accent-dark bg-jpi-dark/70 px-4 py-1.5 text-xs font-extrabold tracking-wider uppercase">
+        <span class="h-2 w-2 rounded-full bg-jpi-primary"></span>
+        <span class="bg-gradient-to-r from-jpi-accent-dark via-jpi-accent-light to-jpi-accent-dark bg-clip-text text-transparent">
+          Limited-Time Event • SoCal & Western AZ
         </span>
       </div>
 
       <h1 class="font-display text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
-        The <span class="bg-gradient-to-r from-gold-deep via-gold-light to-gold-deep bg-clip-text text-transparent">Discountdown</span> to Christmas Is On.
+        Big Savings Across <span class="bg-gradient-to-r from-jpi-accent-dark via-jpi-accent-light to-jpi-accent-dark bg-clip-text text-transparent">All 5 Stores</span> Are Live.
       </h1>
 
       <p class="mt-5 max-w-2xl text-lg leading-relaxed text-white/90 sm:text-xl">
-        Unlike typical holiday sales that wait until the last minute, our biggest discounts happen <strong>first</strong>. Savings start at <strong>45% off fine jewelry</strong> and <strong>35% off general merchandise</strong>—and drop 5% every single week until Christmas Eve.
+        Shop authenticated <strong>fine jewelry, luxury timepieces, electronics, musical instruments, and pro tools</strong> at unbeatable promotional pricing—available in-store while inventory lasts.
       </p>
 
       <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-        <!-- Metallic Gold Primary CTA -->
+        <!-- Metallic Accent Primary CTA -->
         <a
           href="#locations"
-          class="inline-flex items-center justify-center gap-2 rounded-xl border border-gold-light/60 bg-gradient-to-r from-gold-deep via-gold-light to-gold-deep px-7 py-4 text-base font-black text-jpi-dark shadow-xl transition hover:brightness-105 focus:outline-none focus:ring-4 focus:ring-gold-light"
+          class="inline-flex items-center justify-center gap-2 rounded-xl border border-jpi-accent-light/60 bg-gradient-to-r from-jpi-accent-dark via-jpi-accent-light to-jpi-accent-dark px-7 py-4 text-base font-black text-jpi-dark shadow-xl transition hover:brightness-105 focus:outline-none focus:ring-4 focus:ring-jpi-accent-light"
         >
           Shop Your Local Store
           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
@@ -39,45 +42,48 @@ import heroImage from '../assets/xmas-hero-26.jpg';
         </a>
 
         <a
-          href="#calendar"
-          class="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/30 bg-white/10 px-7 py-4 text-base font-extrabold text-white backdrop-blur-xs transition hover:border-gold-light hover:bg-white/20 focus:outline-none focus:ring-4 focus:ring-gold-light"
+          href="#offers"
+          class="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/30 bg-white/10 px-7 py-4 text-base font-extrabold text-white backdrop-blur-xs transition hover:border-jpi-accent-light hover:bg-white/20 focus:outline-none focus:ring-4 focus:ring-jpi-accent-light"
         >
-          See How It Works
+          See Offer Details
           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
         </a>
       </div>
 
-      <p class="mt-4 text-xs font-bold text-gold-light">
+      <p class="mt-4 text-xs font-bold text-jpi-accent-light">
         *In-store inventory moves fast. Each item is one-of-a-kind—when it's sold, it's gone.
       </p>
     </div>
 
     <!-- Right Column Visual Showcase -->
     <div class="lg:col-span-5">
-      <div class="relative rounded-2xl border-2 border-gold-deep bg-jpi-dark p-3 shadow-2xl">
+      <div class="relative rounded-2xl border-2 border-jpi-accent-dark bg-jpi-dark p-3 shadow-2xl">
         <Image
           src={heroImage}
-          alt="Curated selection of diamond rings, gold chains, power tools, guitars, and gaming consoles ready for Christmas gifting at Jum-Pawn-It"
+          alt="Curated selection of diamond rings, gold chains, power tools, guitars, and electronics in stock at Jum-Pawn-It"
           class="h-auto w-full rounded-xl object-cover"
           loading="eager"
           fetchpriority="high"
         />
 
-        <!-- Floating Deal Badge -->
-        <div class="mt-3 grid grid-cols-2 gap-2.5">
-          <div class="rounded-xl border border-gold-deep/60 bg-jpi-red p-3.5 text-center text-white">
-            <span class="block text-xs font-extrabold tracking-wider uppercase text-white/90">Week 1 Jewelry</span>
-            <span class="font-display block bg-gradient-to-r from-gold-deep via-gold-light to-gold-deep bg-clip-text text-2xl font-black text-transparent sm:text-3xl">
-              40% OFF
+        <!-- Floating Deal Badges -->
+        <div class="mt-2.5 grid grid-cols-2 gap-2">
+          <div class="rounded-lg border border-jpi-accent-dark/60 bg-jpi-secondary px-2.5 py-2 text-center text-white">
+            <span class="block text-[10px] font-extrabold tracking-wider uppercase text-white/85">Fine Jewelry</span>
+            <span class="font-display mt-0.5 block bg-gradient-to-r from-jpi-accent-dark via-jpi-accent-light to-jpi-accent-dark bg-clip-text text-base leading-tight font-black text-transparent sm:text-lg">
+              UP TO 40% OFF
             </span>
           </div>
-          <div class="rounded-xl bg-jpi-green p-3.5 text-center text-white">
-            <span class="block text-xs font-extrabold tracking-wider uppercase text-white/90">Week 1 General</span>
-            <span class="font-display text-2xl font-black sm:text-3xl">30% OFF</span>
+          <div class="rounded-lg bg-jpi-primary px-2.5 py-2 text-center text-white">
+            <span class="block text-[10px] font-extrabold tracking-wider uppercase text-white/85">General Merch</span>
+            <span class="font-display mt-0.5 block text-base leading-tight font-black sm:text-lg">
+              UP TO 30% OFF
+            </span>
           </div>
         </div>
+        
       </div>
     </div>
   </div>
