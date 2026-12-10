@@ -1,0 +1,92 @@
+---
+const faqs = [
+  {
+    q: "Why do discounts go DOWN instead of UP as Christmas gets closer?",
+    a: "Most stores mark prices up in November so they can run fake sales in December. We reward early shoppers with our steepest markdowns right out of the gate on Dec 1st(45% off jewelry, 35% off general merchandise) so you get first pick of the best inventory without the last-minute stress.",
+  },
+  {
+    q: "What is the difference between Jewelry and General Merchandise?",
+    a: "Jewelry includes fine gold, diamond rings, and gemstone pieces. General Merchandise covers almost everything else in the showroom.",
+  },
+  {
+    q: "What kind of items are General Merchandise?",
+    a: "Computers, cell phones, gaming consoles, laptops, iPads, TVs, guitars, cameras, amps, pro power tools, bicycles, golf clubs, sporting goods, and collectibles. Inventory rotates often to stop by frequently.",
+  },
+  {
+    q: "Are electronics and tools tested before you sell them?",
+    a: "Yes. Every electronic device, console, and power tool goes through a multi-point bench inspection by our staff before it is priced and placed on the sales floor. You are also welcome to test items at our counter before you buy.",
+  },
+  {
+    q: "Can I use layaway to lock in Week 1's bigger discount?",
+    a: "Absolutely. Put just 10% down on any eligible item during Week 1 and we will lock in that week's 45% or 35% discount for you. You can make flexible payments but the item must be picked up by Christmas.",
+  },
+  {
+    q: "Are any items excluded from the Discountdown sale?",
+    a: "Yes. brand new items that are regulated by the state, loose gold/silver bullion coins, silver jewelry, and consignment items. Ask any store associate if you have a question about a specific tag.",
+  },
+];
+---
+
+<section id="faq" class="border-t border-stone-200 bg-white py-16 sm:py-24">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <div class="text-center">
+      <span class="text-xs font-black tracking-widest text-jpi-red uppercase">Got Questions?</span>
+      <h2 class="font-display mt-2 text-3xl font-black tracking-tight text-jpi-dark sm:text-4xl">
+        Frequently Asked Questions
+      </h2>
+    </div>
+
+    <div x-data="{ active: 0 }" class="mt-10 space-y-3">
+      {faqs.map((item, idx) => (
+        <div class="overflow-hidden rounded-xl border border-stone-200 bg-jpi-cream">
+          <h3>
+            <button
+              type="button"
+              @click={`active === ${idx} ? active = null : active = ${idx}`}
+              :aria-expanded={`active === ${idx}`}
+              class="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-base font-extrabold text-jpi-dark transition hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-jpi-forest sm:text-lg"
+            >
+              <span>{item.q}</span>
+              <span
+                class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-jpi-forest text-white"
+                aria-hidden="true"
+              >
+                <svg
+                  x-show={`active !== ${idx}`}
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                <svg
+                  x-show={`active === ${idx}`}
+                  x-cloak
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" />
+                </svg>
+              </span>
+            </button>
+          </h3>
+
+          <div
+            x-show={`active === ${idx}`}
+            x-transition
+            class="border-t border-stone-200 bg-white px-6 py-4 text-sm leading-relaxed text-stone-700 sm:text-base"
+          >
+            {item.a}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

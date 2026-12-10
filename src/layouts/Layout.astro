@@ -1,23 +1,106 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import '../styles/global.css';
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+interface Props {
+  title?: string;
+  description?: string;
+  gtmId?: string;
+  ogImage?: string;
+  canonicalUrl?: string;
+  noIndex?: boolean;
+}
+
+const {
+  title = "Discountdown to Christmas 2026 | Jum-Pawn-It",
+  description = "Shop early and save big at Jum-Pawn-It. Discounts start at 40% off jewelry and 30% off general merchandise on Dec 1 and drop 5% each tier through Dec 24 across SoCal & Western AZ.",
+  gtmId = "GTM-53MGNCC6",
+  ogImage = "https://jumpawnit.com/images/og-discountdown-26.jpg",
+  canonicalUrl = "https://jumpawnit.com/discountdown-to-christmas/",
+  noIndex = false, // Set to true if this page is strictly for paid ads and shouldn't rank organically
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    <title>{title}</title>
+
+    <!-- Item 4: Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Item 4: OpenGraph & Social/SMS Preview Meta -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Jum-Pawn-It" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter / X Summary Large Image -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Google Tag Manager & GA4 DataLayer Loader -->
+    <script is:inline src="/js/analytics.js" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Montserrat:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-jpi-cream text-jpi-dark font-sans antialiased selection:bg-gold-light selection:text-jpi-dark">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+      <iframe
+        src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+        title="Google Tag Manager"
+      ></iframe>
+    </noscript>
+
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-gradient-to-r focus:from-gold-deep focus:via-gold-light focus:to-gold-deep focus:px-4 focus:py-2 focus:font-bold focus:text-jpi-dark focus:ring-4 focus:ring-jpi-forest"
+    >
+      Skip to main content
+    </a>
+
+    <slot />
+
+    <!-- Item 3: Sticky Mobile Conversion Bar (Visible below md breakpoint) -->
+    <div
+      x-data
+      class="fixed inset-x-0 bottom-0 z-40 border-t border-gold-deep/60 bg-jpi-dark/95 px-4 py-2.5 shadow-[0_-4px_20px_rgba(0,0,0,0.35)] backdrop-blur-xs md:hidden"
+    >
+      <div class="mx-auto flex max-w-md items-center gap-2.5">
+        <a
+          href="#locations"
+          @click="window.jpiTrack && window.jpiTrack('mobile_sticky_cta_click', { destination: 'locations' })"
+          class="flex-1 rounded-lg bg-gradient-to-r from-gold-deep via-gold-light to-gold-deep py-2.5 text-center text-xs font-black tracking-wide text-jpi-dark uppercase shadow focus:outline-none focus:ring-2 focus:ring-white"
+        >
+          5 Stores • Directions & Call
+        </a>
+        <a
+          href="#calendar"
+          @click="window.jpiTrack && window.jpiTrack('mobile_sticky_cta_click', { destination: 'calendar' })"
+          class="rounded-lg border border-white/25 bg-white/10 px-3.5 py-2.5 text-xs font-extrabold text-white uppercase hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-gold-light"
+        >
+          Tiers
+        </a>
+      </div>
+    </div>
+  </body>
+</html>

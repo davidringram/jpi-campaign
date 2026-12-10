@@ -1,0 +1,228 @@
+---
+const weeks = [
+  {
+    id: 1,
+    label: "Tier 1",
+    dates: "Dec 1 - Dec 5",
+    jewelry: "40% OFF",
+    jewelryRate: "40%",
+    general: "30% OFF",
+    generalRate: "30%",
+    badge: "BEST SELECTION + MAX SAVINGS",
+    highlight: true,
+    days: [
+      { day: "Tue", date: "Dec 1" },
+      { day: "Wed", date: "Dec 2" },
+      { day: "Thu", date: "Dec 3" },
+      { day: "Fri", date: "Dec 4" },
+      { day: "Sat", date: "Dec 5" },
+    ],
+  },
+  {
+    id: 2,
+    label: "Tier 2",
+    dates: "Dec 6 - Dec 12",
+    jewelry: "35% OFF",
+    jewelryRate: "35%",
+    general: "25% OFF",
+    generalRate: "25%",
+    badge: "DROPS 5% FROM TIER 1",
+    highlight: false,
+    days: [
+      { day: "Sun", date: "Dec 6" },
+      { day: "Mon", date: "Dec 7" },
+      { day: "Tue", date: "Dec 8" },
+      { day: "Wed", date: "Dec 9" },
+      { day: "Thu", date: "Dec 10" },
+      { day: "Fri", date: "Dec 11" },
+      { day: "Sat", date: "Dec 12" },
+    ],
+  },
+  {
+    id: 3,
+    label: "Tier 3",
+    dates: "Dec 13 - Dec 19",
+    jewelry: "30% OFF",
+    jewelryRate: "30%",
+    general: "20% OFF",
+    generalRate: "20%",
+    badge: "DROPS ANOTHER 5%",
+    highlight: false,
+    days: [
+      { day: "Sun", date: "Dec 13" },
+      { day: "Mon", date: "Dec 14" },
+      { day: "Tue", date: "Dec 15" },
+      { day: "Wed", date: "Dec 16" },
+      { day: "Thu", date: "Dec 17" },
+      { day: "Fri", date: "Dec 18" },
+      { day: "Sat", date: "Dec 19" },
+    ],
+  },
+  {
+    id: 4,
+    label: "Final Stretch",
+    dates: "Dec 20 - Dec 24",
+    jewelry: "25% OFF",
+    jewelryRate: "25%",
+    general: "15% OFF",
+    generalRate: "15%",
+    badge: "LAST CHANCE BEFORE CHRISTMAS",
+    highlight: false,
+    days: [
+      { day: "Sun", date: "Dec 20" },
+      { day: "Mon", date: "Dec 21" },
+      { day: "Tue", date: "Dec 22" },
+      { day: "Wed", date: "Dec 23" },
+      { day: "Thu", date: "Dec 24 (Eve)" },
+    ],
+    hasChristmasDay: true,
+  },
+];
+---
+
+<section id="calendar" class="bg-jpi-forest py-16 text-white sm:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-3xl text-center">
+      <span class="inline-block rounded-full bg-jpi-red px-3.5 py-1 text-xs font-black tracking-widest uppercase text-white">
+        December 2026 Countdown Schedule
+      </span>
+      <h2 class="font-display mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">
+        The Earlier You Shop, The More You Keep
+      </h2>
+      <p class="mt-4 text-base text-white/85 sm:text-lg">
+        Starting <strong>December 1</strong>, both our <strong>Fine Jewelry</strong> and <strong>General Merchandise</strong> discounts drop by 5% each week. Check the schedule below to see how waiting costs you.
+      </p>
+    </div>
+
+    <!-- Interactive Tier Filter + Full Calendar Matrix -->
+    <div x-data="{ selectedWeek: 0 }" class="mt-10">
+      <!-- Filter Buttons with GTM/GA4 Tracking -->
+      <div class="mb-8 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter calendar by discount period">
+        <button
+          type="button"
+          @click="selectedWeek = 0; window.jpiTrack && window.jpiTrack('discountdown_tier_filter', { tier: 'All Dates (Dec 1 - Dec 25)', jewelry_discount: 'all', general_discount: 'all' })"
+          :class="selectedWeek === 0 ? 'bg-gradient-to-r from-gold-deep via-gold-light to-gold-deep text-jpi-dark ring-2 ring-gold-light' : 'bg-white/10 text-white hover:bg-white/20'"
+          class="rounded-lg px-4 py-2 text-xs font-black tracking-wider uppercase transition focus:outline-none focus:ring-2 focus:ring-gold-light sm:text-sm"
+        >
+          All Dates (Dec 1–25)
+        </button>
+
+        {weeks.map((w) => (
+          <button
+            type="button"
+            @click={`selectedWeek = ${w.id}; window.jpiTrack && window.jpiTrack('discountdown_tier_filter', { tier: '${w.dates}', jewelry_discount: '${w.jewelryRate}', general_discount: '${w.generalRate}' })`}
+            :class={`selectedWeek === ${w.id} ? 'bg-gradient-to-r from-gold-deep via-gold-light to-gold-deep text-jpi-dark ring-2 ring-gold-light' : 'bg-white/10 text-white hover:bg-white/20'`}
+            class="rounded-lg px-4 py-2 text-xs font-black tracking-wider uppercase transition focus:outline-none focus:ring-2 focus:ring-gold-light sm:text-sm"
+          >
+            {w.dates}
+          </button>
+        ))}
+      </div>
+
+      <!-- Calendar Rows with Overlaid Discount Ribbons -->
+      <div class="space-y-6">
+        {weeks.map((week) => (
+          <div
+            x-show={`selectedWeek === 0 || selectedWeek === ${week.id}`}
+            x-transition
+            class={`relative overflow-hidden rounded-2xl border-2 ${
+              week.highlight
+                ? 'border-gold-light bg-jpi-dark shadow-2xl'
+                : 'border-white/15 bg-jpi-dark/70'
+            }`}
+          >
+            <!-- Top Overlay Banner Showing the 2 Discounts -->
+            <div
+              class={`flex flex-col justify-between gap-4 px-5 py-4 sm:flex-row sm:items-center ${
+                week.highlight ? 'bg-gradient-to-r from-jpi-red via-jpi-red-dark to-jpi-dark' : 'bg-white/5'
+              }`}
+            >
+              <div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="font-display text-xl font-black text-white sm:text-2xl">
+                    {week.dates}
+                  </span>
+                  <span
+                    class={`rounded-md px-2.5 py-0.5 text-[11px] font-black tracking-wider uppercase ${
+                      week.highlight
+                        ? 'bg-gradient-to-r from-gold-deep via-gold-light to-gold-deep text-jpi-dark'
+                        : 'bg-white/15 text-gold-light'
+                    }`}
+                  >
+                    {week.badge}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Two Discount Badges (High-Contrast White Text on Red & Green) -->
+              <div class="flex flex-wrap items-center gap-3">
+                <div class="flex items-center gap-2 rounded-xl border border-gold-deep bg-jpi-red px-4 py-2 shadow">
+                  <span class="text-xs font-extrabold tracking-wide uppercase text-white/95">Jewelry:</span>
+                  <span class="font-display text-lg font-black text-white sm:text-xl">
+                    {week.jewelry}
+                  </span>
+                </div>
+                <div class="flex items-center gap-2 rounded-xl border border-white/20 bg-jpi-green px-4 py-2 shadow">
+                  <span class="text-xs font-extrabold tracking-wide uppercase text-white/95">General Merch:</span>
+                  <span class="font-display text-lg font-black text-white sm:text-xl">
+                    {week.general}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Calendar Day Grid -->
+            <div class="relative p-4 sm:p-5">
+              <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
+                {week.days.map((d) => (
+                  <div class="flex flex-col justify-between rounded-xl border border-white/10 bg-white/5 p-3">
+                    <div class="flex items-center justify-between text-xs font-bold text-white/60">
+                      <span>{d.day}</span>
+                      <span class="text-white">{d.date}</span>
+                    </div>
+                    <div class="mt-3 space-y-1 border-t border-white/10 pt-2 text-xs font-extrabold">
+                      <div class="flex items-center justify-between text-gold-light">
+                        <span>Jewelry</span>
+                        <span>{week.jewelry}</span>
+                      </div>
+                      <div class="flex items-center justify-between text-emerald-300">
+                        <span>General</span>
+                        <span>{week.general}</span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+
+                {/* Dedicated Dec 25 Merry Christmas Card in Final Stretch */}
+                {week.hasChristmasDay && (
+                  <div class="col-span-2 flex flex-col justify-between rounded-xl border-2 border-gold-deep bg-gradient-to-br from-jpi-red-dark via-jpi-dark to-jpi-forest p-3.5 shadow-lg">
+                    <div class="flex items-center justify-between text-xs font-bold text-gold-light">
+                      <span>Fri</span>
+                      <span>Dec 25</span>
+                    </div>
+                    <div class="mt-3 border-t border-gold-deep/40 pt-2 text-center">
+                      <span class="font-display block bg-gradient-to-r from-gold-deep via-gold-light to-gold-deep bg-clip-text text-sm font-black tracking-wide uppercase text-transparent sm:text-base">
+                        Merry Christmas!
+                      </span>
+                      <span class="mt-0.5 block text-[11px] font-bold text-white/75">
+                        All Stores Closed
+                      </span>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Legend / Fine Print -->
+      <div class="mt-6 flex flex-col items-center justify-between gap-3 rounded-xl border border-gold-deep/40 bg-white/5 px-5 py-3.5 text-xs text-white/80 sm:flex-row">
+        <p>
+          <strong class="text-gold-light">Pro Tip:</strong> Found the perfect gift during Dec 1–5? Put <strong>10% down on layaway</strong> to lock in 40% off jewelry or 30% off general merchandise before Dec 6.
+        </p>
+        <span class="shrink-0 font-bold text-gold-light">Excludes select sporting goods, silver jewelry, bullion & consignment items</span>
+      </div>
+    </div>
+  </div>
+</section>

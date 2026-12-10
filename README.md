@@ -1,46 +1,41 @@
-# Astro Starter Kit: Basics
+# Jum-Pawn-It — Promotional Campaign Landing Page
 
-```sh
-pnpm create astro@latest -- --template basics
-```
+A high-converting, multi-location promotional landing page built for **Jum-Pawn-It (Jewelry and Loan)** using **Astro**, **Tailwind CSS**, and **Alpine.js**, backed by a lightweight server-side **PHP** lead-capture endpoint (`public/api/subscribe.php`) and a unified **Web Google Tag Manager (GTM)** attribution stack.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Designed for fast static deployment on cPanel and rapid cloning across seasonal or event-specific subdomains (e.g., `campaign.jumpawnit.com`, `nye.jumpawnit.com`).
 
-## 🚀 Project Structure
+---
 
-Inside of your Astro project, you'll see the following folders and files:
+## Tech Stack
+
+* **Frontend Framework:** [Astro](https://astro.build/) (Static Site Generation outputting to `./dist/`)
+* **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+* **Client-Side Interactivity:** [Alpine.js](https://alpinejs.dev/) (form state, validation, tier filtering, and `dataLayer` event triggers)
+* **Backend Lead Capture:** PHP 8+ (`public/api/subscribe.php`) integrating directly with the **Mailercloud REST API** (`/v1/contacts/upsert`)
+* **Tag Orchestration & Attribution:** Web Google Tag Manager (GA4, Google Ads Conversion Tracking + Enhanced Conversions, Reddit Pixel + Advanced Matching, GroundTruth Pixel)
+
+---
+
+## Project Structure
 
 ```text
 /
 ├── public/
+│   ├── api/
+│   │   └── subscribe.php           # Server-side Mailercloud contact upsert handler
+│   ├── images/                     # Static promotional assets & store photography
 │   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+├── src/
+│   ├── components/
+│   │   ├── Calendar.astro          # Interactive promotional schedule / tier filter grid
+│   │   ├── StoreLocations.astro    # Multi-store directory (directions & click-to-call hooks)
+│   │   └── VipSignup.astro         # VIP lead form with E.164 phone normalization & GTM push
+│   ├── layouts/
+│   │   └── Layout.astro            # Document shell, SEO/OG metadata, canonical URL, GTM container
+│   ├── pages/
+│   │   └── index.astro             # Primary promotional landing page
+│   └── styles/
+│       └── global.css              # Tailwind CSS entry point and custom design tokens
+├── astro.config.mjs                # Astro build configuration
+├── package.json
+└── README.md

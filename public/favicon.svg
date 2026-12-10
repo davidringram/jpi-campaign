@@ -1,9 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 128 128">
-    <path d="M50.4 78.5a75.1 75.1 0 0 0-28.5 6.9l24.2-65.7c.7-2 1.9-3.2 3.4-3.2h29c1.5 0 2.7 1.2 3.4 3.2l24.2 65.7s-11.6-7-28.5-7L67 45.5c-.4-1.7-1.6-2.8-2.9-2.8-1.3 0-2.5 1.1-2.9 2.7L50.4 78.5Zm-1.1 28.2Zm-4.2-20.2c-2 6.6-.6 15.8 4.2 20.2a17.5 17.5 0 0 1 .2-.7 5.5 5.5 0 0 1 5.7-4.5c2.8.1 4.3 1.5 4.7 4.7.2 1.1.2 2.3.2 3.5v.4c0 2.7.7 5.2 2.2 7.4a13 13 0 0 0 5.7 4.9v-.3l-.2-.3c-1.8-5.6-.5-9.5 4.4-12.8l1.5-1a73 73 0 0 0 3.2-2.2 16 16 0 0 0 6.8-11.4c.3-2 .1-4-.6-6l-.8.6-1.6 1a37 37 0 0 1-22.4 2.7c-5-.7-9.7-2-13.2-6.2Z" />
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 30.28 27.69">
+  <defs>
     <style>
-        path { fill: #000; }
-        @media (prefers-color-scheme: dark) {
-            path { fill: #FFF; }
-        }
+      .cls-1 {
+        fill: url(#linear-gradient-3);
+      }
+
+      .cls-2 {
+        fill: url(#linear-gradient-2);
+      }
+
+      .cls-3 {
+        fill: url(#linear-gradient);
+      }
+
+      .cls-4 {
+        fill: #211e1f;
+      }
+
+      .cls-5 {
+        fill: #fff;
+      }
     </style>
+    <linearGradient id="linear-gradient" x1="7.3" y1="25.64" x2="7.3" y2="2.95" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c68945"/>
+      <stop offset=".13" stop-color="#ca8f4a"/>
+      <stop offset=".31" stop-color="#d6a35a"/>
+      <stop offset=".53" stop-color="#ebc273"/>
+      <stop offset=".63" stop-color="#f5d280"/>
+      <stop offset=".75" stop-color="#f4d382"/>
+      <stop offset=".84" stop-color="#f3d88b"/>
+      <stop offset=".91" stop-color="#f1df9a"/>
+      <stop offset=".96" stop-color="#efe8aa"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="22.98" y1="25.64" x2="22.98" y2="2.95" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-3" x1="15.07" y1="26.94" x2="15.07" y2="8.58" xlink:href="#linear-gradient"/>
+  </defs>
+  <path class="cls-5" d="M15.07,27.69c.59,0,14.56-7.95,14.56-7.95.52-.31.77-.93.6-1.51l-4.55-15.65c-.12-.4-.41-.72-.8-.87-.15-.06-.31-.09-.47-.09-.25,0-.49.07-.7.2l-4.44,2.72-3.06-4.02c-.25-.33-.64-.52-1.05-.52s-.81.19-1.06.52l-3.07,4.04L6.57,1.82c-.21-.13-.45-.2-.7-.2-.16,0-.32.03-.47.09-.39.15-.68.47-.8.87L.05,18.23c-.17.58.08,1.2.6,1.51C.65,19.74,14.48,27.69,15.07,27.69"/>
+  <polyline class="cls-3" points="13.28 25.64 1.33 18.6 5.87 2.95 10.58 5.84 4.32 13.97 13.28 25.64"/>
+  <polyline class="cls-2" points="17 25.64 28.95 18.6 24.41 2.95 19.7 5.84 25.96 13.97 17 25.64"/>
+  <polyline class="cls-1" points="15.07 26.94 19.49 11.35 15.07 8.58 10.64 11.35 15.07 26.94"/>
+  <polygon class="cls-4" points="14.44 8.15 11.4 6.32 5.31 13.96 13.93 25.22 9.88 10.99 14.44 8.15"/>
+  <polygon class="cls-4" points="15.16 1.33 11.86 5.65 15.16 7.8 18.45 5.65 15.16 1.33"/>
+  <polygon class="cls-4" points="15.88 8.15 18.92 6.32 25 13.96 16.38 25.22 20.44 10.99 15.88 8.15"/>
 </svg>
