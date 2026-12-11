@@ -2,53 +2,53 @@
 const offerTiers = [
   {
     id: 1,
-    label: "Fine Jewelry & Diamonds",
-    window: "Featured Event Tier",
-    headlineOffer: "UP TO 40% OFF",
-    rate: "40%",
-    secondaryLabel: "10% Down Layaway",
-    secondaryValue: "AVAILABLE",
-    badge: "BEST SELECTION • IN-STORE ONLY",
+    label: "Fine Jewelry",
+    window: "Dec 31st Only",
+    headlineOffer: "50% OFF",
+    rate: "50%",
+    secondaryLabel: "Exclusion Note",
+    secondaryValue: "EXCLUDES SILVER",
+    badge: "MAX NYE SAVINGS • IN-STORE ONLY",
     highlight: true,
     items: [
       { category: "Gold Chains & Bracelets", detail: "14k & 18k Yellow & White Gold" },
       { category: "Diamond Rings & Bridal", detail: "Certified & Bench-Tested Stones" },
-      { category: "Estate & Designer Pieces", detail: "One-of-a-Kind Inventory" },
-      { category: "Custom & Pendant Sets", detail: "Tagged Retail Markdowns" },
+      { category: "Estate & Designer Jewelry", detail: "One-of-a-Kind In-Case Pieces" },
+      { category: "Pendants & Earrings", detail: "50% Off Tagged Retail (Excludes Silver)" },
     ],
   },
   {
     id: 2,
+    label: "Designer Luxury Goods",
+    window: "Dec 31st Only",
+    headlineOffer: "30% OFF",
+    rate: "30%",
+    secondaryLabel: "Included Categories",
+    secondaryValue: "BAGS • BELTS • EYEWEAR",
+    badge: "AUTHENTICATED DESIGNER PIECES",
+    highlight: false,
+    items: [
+      { category: "Designer Handbags", detail: "Totes, Crossbodies & Clutches" },
+      { category: "Luxury Wallets", detail: "Cardholders, Bi-Folds & Zip-Arounds" },
+      { category: "Designer Belts", detail: "Signature Buckles & Leather Straps" },
+      { category: "Luxury Eyewear", detail: "Authenticated Designer Frames & Sunnies" },
+    ],
+  },
+  {
+    id: 3,
     label: "Luxury Timepieces",
-    window: "Authenticated Watches",
-    headlineOffer: "EVENT PRICING",
-    rate: "special",
-    secondaryLabel: "Authenticity",
-    secondaryValue: "100% VERIFIED",
+    window: "Dec 31st Only",
+    headlineOffer: "20% OFF",
+    rate: "20%",
+    secondaryLabel: "Verification",
+    secondaryValue: "INSPECTED IN-HOUSE",
     badge: "LIMITED QUANTITIES PER STORE",
     highlight: false,
     items: [
       { category: "Swiss & Luxury Automatic", detail: "Inspected & Timed In-House" },
       { category: "Chronographs & Divers", detail: "Select Pre-Owned Models" },
-      { category: "Gold & Two-Tone Cases", detail: "Below Retail Market Pricing" },
-      { category: "Everyday Sport Watches", detail: "Ready to Wear Today" },
-    ],
-  },
-  {
-    id: 3,
-    label: "Electronics, Tools & Music",
-    window: "General Merchandise",
-    headlineOffer: "UP TO 30% OFF",
-    rate: "30%",
-    secondaryLabel: "Bench Tested",
-    secondaryValue: "GUARANTEED",
-    badge: "FRESH ARRIVALS DAILY",
-    highlight: false,
-    items: [
-      { category: "Gaming & Apple Tech", detail: "PS5, Xbox, Switch, iPads & MacBooks" },
-      { category: "Pro Power Tools", detail: "Milwaukee, DeWalt, Makita & Snap-on" },
-      { category: "Guitars, Amps & Audio", detail: "Fender, Gibson, Pro Sound & Pedals" },
-      { category: "Cameras & Specialty Gear", detail: "Tested Before Hitting the Floor" },
+      { category: "Gold & Two-Tone Cases", detail: "20% Off Tagged Retail Price" },
+      { category: "Everyday Sport Watches", detail: "Ready to Wear for NYE" },
     ],
   },
 ];
@@ -58,27 +58,27 @@ const offerTiers = [
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-3xl text-center">
       <span class="inline-block rounded-full bg-jpi-secondary px-3.5 py-1 text-xs font-black tracking-widest uppercase text-white">
-        Current Event Savings Breakdown
+        One Day Only • December 31st
       </span>
       <h2 class="font-display mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">
-        Storewide Deals Across Every Department
+        End the Year in Luxury
       </h2>
       <p class="mt-4 text-base text-white/85 sm:text-lg">
-        Filter by department below to see active promotional pricing across all five Southern California and Western Arizona locations.
+        Filter by luxury department below to preview our <strong>December 31st</strong> one-day New Year&apos;s Eve markdowns across all five locations.
       </p>
     </div>
 
     <!-- Interactive Department Filter + Offer Cards -->
     <div x-data="{ selectedTier: 0 }" class="mt-10">
       <!-- Filter Buttons with GTM/GA4 Tracking -->
-      <div class="mb-8 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter promotional offers by department">
+      <div class="mb-8 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter New Year's Eve offers by department">
         <button
           type="button"
-          @click="selectedTier = 0; window.jpiTrack && window.jpiTrack('discountdown_tier_filter', { tier: 'All Departments', jewelry_discount: '40%', general_discount: '30%' })"
+          @click="selectedTier = 0; window.jpiTrack && window.jpiTrack('discountdown_tier_filter', { tier: 'All NYE Tiers', jewelry_discount: '50%', general_discount: '30%' })"
           :class="selectedTier === 0 ? 'bg-gradient-to-r from-jpi-accent-dark via-jpi-accent-light to-jpi-accent-dark text-jpi-dark ring-2 ring-jpi-accent-light' : 'bg-white/10 text-white hover:bg-white/20'"
           class="rounded-lg px-4 py-2 text-xs font-black tracking-wider uppercase transition focus:outline-none focus:ring-2 focus:ring-jpi-accent-light sm:text-sm"
         >
-          All Departments
+          All NYE Offers
         </button>
 
         {offerTiers.map((tier) => (
@@ -88,7 +88,7 @@ const offerTiers = [
             :class={`selectedTier === ${tier.id} ? 'bg-gradient-to-r from-jpi-accent-dark via-jpi-accent-light to-jpi-accent-dark text-jpi-dark ring-2 ring-jpi-accent-light' : 'bg-white/10 text-white hover:bg-white/20'`}
             class="rounded-lg px-4 py-2 text-xs font-black tracking-wider uppercase transition focus:outline-none focus:ring-2 focus:ring-jpi-accent-light sm:text-sm"
           >
-            {tier.label}
+            {tier.label} ({tier.headlineOffer})
           </button>
         ))}
       </div>
@@ -138,7 +138,7 @@ const offerTiers = [
                 </div>
                 <div class="flex items-center gap-2 rounded-xl border border-white/20 bg-jpi-primary px-4 py-2 shadow">
                   <span class="text-xs font-extrabold tracking-wide uppercase text-white/95">{tier.secondaryLabel}:</span>
-                  <span class="font-display text-lg font-black text-white sm:text-xl">
+                  <span class="font-display text-sm font-black text-white sm:text-base">
                     {tier.secondaryValue}
                   </span>
                 </div>
@@ -167,9 +167,9 @@ const offerTiers = [
       <!-- Legend / Fine Print -->
       <div class="mt-6 flex flex-col items-center justify-between gap-3 rounded-xl border border-jpi-accent-dark/40 bg-white/5 px-5 py-3.5 text-xs text-white/80 sm:flex-row">
         <p>
-          <strong class="text-jpi-accent-light">Pro Tip:</strong> Spot a high-demand piece in-store? Ask an associate about our <strong>10% down layaway option</strong> to lock in event pricing before it sells.
+          <strong class="text-jpi-accent-light">Valid Dec 31st Only:</strong> In-store pre-owned inventory only while supplies last. Silver jewelry and excluded display cases are exempt from promotion.
         </p>
-        <span class="shrink-0 font-bold text-jpi-accent-light">Excludes select sporting goods, silver jewelry, bullion &amp; consignment items</span>
+        <span class="shrink-0 font-bold text-jpi-accent-light">Exclusions apply • May not be combined with any other offer</span>
       </div>
     </div>
   </div>
