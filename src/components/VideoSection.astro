@@ -1,0 +1,119 @@
+---
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  youtubeId?: string;
+  videoTitle?: string;
+  caption?: string;
+}
+
+const {
+  eyebrow = "Inside Our Showrooms",
+  title = "See What's Waiting in Our Cases",
+  subtitle = "Take a quick look at the authenticated fine jewelry, luxury watches, electronics, and pro gear hitting our shelves across Southern California and Western Arizona.",
+  youtubeId = "REPLACE_WITH_VIDEO_ID",
+  videoTitle = "Jum-Pawn-It Promotional Event Showcase",
+  caption = "Inventory updates daily across all 5 locations — visit early for the best selection.",
+} = Astro.props;
+
+const hasRealVideo = youtubeId && youtubeId !== "REPLACE_WITH_VIDEO_ID";
+---
+
+<section id="video" class="border-y border-jpi-accent-dark/30 bg-jpi-surface py-16 sm:py-24">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="mx-auto max-w-3xl text-center">
+      <span class="text-xs font-black tracking-widest text-jpi-secondary uppercase">
+        {eyebrow}
+      </span>
+      <h2 class="font-display mt-2 text-3xl font-black tracking-tight text-jpi-dark sm:text-4xl">
+        {title}
+      </h2>
+      <p class="mt-4 text-base text-stone-700 sm:text-lg">
+        {subtitle}
+      </p>
+    </div>
+
+    <!-- Click-to-Play Privacy-Enhanced YouTube Embed Wrapper -->
+    <div
+      x-data={`{
+        playing: false,
+        play() {
+          if (!${hasRealVideo}) return;
+          this.playing = true;
+          window.jpiTrack && window.jpiTrack('video_play', {
+            video_id: '${youtubeId}',
+            video_title: '${videoTitle}'
+          });
+        }
+      }`}
+      class="mt-10 overflow-hidden rounded-3xl border-2 border-jpi-accent-dark bg-jpi-dark shadow-2xl"
+    >
+      <div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-jpi-primary-dark via-jpi-dark to-jpi-secondary-dark">
+        <!-- Poster Facade (Loads Fast Before Click) -->
+        <button
+          x-show="!playing"
+          type="button"
+          @click="play()"
+          aria-label={`Play video: ${videoTitle}`}
+          class="group absolute inset-0 block h-full w-full cursor-pointer overflow-hidden focus:outline-none focus:ring-4 focus:ring-inset focus:ring-jpi-accent-light"
+        >
+          {hasRealVideo && (
+            <img
+              src={`https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`}
+              onerror={`this.onerror=null;this.src='https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg';`}
+              alt={videoTitle}
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover opacity-85 transition duration-300 group-hover:scale-105 group-hover:opacity-100"
+            />
+          )}
+
+          <!-- Subtle Dark Vignette -->
+          <div
+            class="pointer-events-none absolute inset-0 bg-gradient-to-t from-jpi-dark/80 via-jpi-dark/25 to-transparent"
+            aria-hidden="true"
+          ></div>
+
+          <!-- Dead-Center Play Button Overlay -->
+          <div class="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 p-4">
+            <span class="flex h-20 w-20 items-center justify-center rounded-full border-2 border-jpi-accent-light bg-gradient-to-r from-jpi-accent-dark via-jpi-accent-light to-jpi-accent-dark text-jpi-dark shadow-2xl transition duration-200 group-hover:scale-110">
+              <svg xmlns="http://www.w3.org/2000/svg" class="ml-1 h-9 w-9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+            {!hasRealVideo && (
+              <span class="rounded-full border border-white/20 bg-jpi-dark/80 px-3.5 py-1 text-xs font-bold tracking-wider text-jpi-accent-light uppercase">
+                Campaign Video Placeholder
+              </span>
+            )}
+          </div>
+        </button>
+
+        <!-- Live Iframe (Injected Only After User Clicks Play) -->
+        <template x-if="playing">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1`}
+            title={videoTitle}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            class="absolute inset-0 h-full w-full border-0"
+          ></iframe>
+        </template>
+      </div>
+
+      <!-- Bottom Caption Bar -->
+      <div class="flex flex-col items-center justify-between gap-3 border-t border-white/10 bg-jpi-primary-dark px-6 py-4 text-center sm:flex-row sm:text-left">
+        <p class="text-xs font-bold text-white/90 sm:text-sm">
+          {caption}
+        </p>
+        <a
+          href="#locations"
+          class="shrink-0 rounded-lg border border-jpi-accent-light/60 bg-gradient-to-r from-jpi-accent-dark via-jpi-accent-light to-jpi-accent-dark px-4 py-2 text-xs font-black tracking-wide text-jpi-dark uppercase shadow transition hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-jpi-accent-light"
+        >
+          Find a Store
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
