@@ -1,4 +1,4 @@
-# Jum-Pawn-It — Promotional Campaign Landing Page
+# Jum-Pawn-It — RING IN THE NEW YEAR
 
 A high-converting, multi-location promotional landing page built for **Jum-Pawn-It (Jewelry and Loan)** using **Astro**, **Tailwind CSS**, and **Alpine.js**, backed by a lightweight server-side **PHP** lead-capture endpoint (`public/api/subscribe.php`) and a unified **Web Google Tag Manager (GTM)** attribution stack.
 
@@ -27,7 +27,6 @@ Designed for fast static deployment on cPanel and rapid cloning across seasonal 
 │   └── favicon.svg
 ├── src/
 │   ├── components/
-│   │   ├── Calendar.astro          # Interactive promotional schedule / tier filter grid
 │   │   ├── StoreLocations.astro    # Multi-store directory (directions & click-to-call hooks)
 │   │   └── VipSignup.astro         # VIP lead form with E.164 phone normalization & GTM push
 │   ├── layouts/
